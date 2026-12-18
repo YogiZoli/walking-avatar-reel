@@ -85,3 +85,16 @@ Steps:
 4. The keyword must be identical in the voice line, the lip sync, the comment card, the end card, the post caption and the comment-to-DM automation.
 
 Cost: 0 credits. Pitfall: a narrower card let the caption below peek out at the side; the full-width, fully opaque card (x=40, width 1000, y=1060) fixed it.
+
+### Stylised map zoom opener (approved December 2026)
+What the viewer sees: the Reel opens on a clean drawn map. The camera zooms from the region to the client's country (gold highlight), a pin drops on the city, and a white card with the client's logo and the city name rises above the pin. The hook title sits on the map. A variant for patients from abroad starts in their country, a dotted gold arc flies to the client's city, then the same zoom and pin. After 2.0 s (3.2 s for the abroad variant) the map dissolves into the presenter's first walking clip.
+
+Legal: draw the map yourself from Natural Earth data (public domain, no permission and no credit needed). Do not use Google Earth Studio or Google Maps imagery: they are not licensed for promotional videos and require on-screen attribution.
+
+Steps:
+1. In the sandbox download Lora.ttf, ne_50m_admin_0_countries.geojson and ne_50m_rivers_lake_centerlines.geojson (github.com/nvkelso/natural-earth-vector/geojson) and the client's logo.
+2. python3 scripts/map_zoom.py map.mp4 --mode hu --logo logo.png --city <City> --title "<hook>" (edit the keyframes, the highlighted country codes and the city coordinates for another place; --mode dk is the abroad example with a flight arc and --from_label for the home city, written in the viewers' own language).
+3. Join it in front of the finished Reel with a 0.2 s dissolve that starts 0.2 s before the map ends, and take the Reel from that same second, so the voice and the lip sync stay in sync: ffmpeg xfade=transition=fade:duration=0.2:offset=<map length - 0.2>, second input started with -ss <map length - 0.2>, audio copied from the Reel. Overlay the brand wave on the map too.
+4. Check the first, the dissolve and the last frame.
+
+Cost: 0 credits. Pitfalls: a very tight final zoom loses the country's shape (end at about 6 degrees of longitude); write the brand name exactly as the client writes it (or show their logo instead of typed text).
