@@ -118,4 +118,14 @@ Steps:
 2. Take the clean frame (no caption) from the walking take at that moment, make its person mask with rembg, and run scripts/freeze_pop.py (commands at the top of the script).
 3. Draw the caption on top again and overlay the brand wave. If the gap is shorter than the freeze, start the next graphic later and drop the same number of its last hold frames, so the total length and the voice stay unchanged. Overlay the block on the finished Reel at the exact frames, audio copied, and check the frames around both cuts.
 
-Cost: 0 credits. Pitfall: a freeze frame taken from the finished video greys out the caption box too; use the clean walking take.
+Cost: 0 credits. Pitfall: a freeze frame taken from the finished video greys out the caption box too; use the clean walking take. Optional format: some brands may not want it, so follow the client's choice.
+
+### Infographic loop (approved December 2026)
+What the viewer sees: on the brand background a title and three numbered steps appear one by one, each exactly when the voice names it. Each step is a round picture (a centre crop of the client's own visual, or a drawn document icon with a check) with a number badge and a label. An accent-coloured line draws itself down to the next step just as that step appears (no static placeholder line), a soft light keeps running along the finished line in a loop, and the active step gently pulses.
+
+Steps:
+1. Find the start time of each step's phrase on the master voice (ffmpeg silencedetect). The slot must last until the last step's phrase has been fully spoken; it may cover a short walking clip whose sentence it shows. Never cut back to the presenter in the middle of a phrase, and never leave the presenter on screen for less than about 1 s.
+2. Run scripts/infoloop.py: python3 infoloop.py mg_info.mp4 --title "<title>" --step "<label>|<image or icon:doc>|<seconds>" ... --dur <slot length> --bg <hex> --dark <hex> --accent <hex>. Each step's seconds = its spoken start minus the slot start minus about 0.08 s.
+3. Overlay the result with the brand wave on the finished Reel at the exact frame range, audio copied unchanged, and check the frames before, at each step and after.
+
+Cost: 0 credits. Pitfalls: ending the slot at the old cut showed the last step for half a second and cut the presenter in mid phrase; a grey line that appeared before the fill looked static; test clips should start and end in a silent gap, 1-2 s wider than the slot.
