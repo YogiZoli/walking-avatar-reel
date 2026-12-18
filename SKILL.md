@@ -109,3 +109,13 @@ Steps:
 4. Put walk_title.mp4 into the finished Reel at the exact frame range of that clip (ffmpeg overlay with enable='between(n,first,last)', brand wave on top) and copy the Reel's audio unchanged. Check the frame before, the first, the last and the frame after the range.
 
 Cost: 0 credits. Pitfall: with the words in the middle of the frame (y about 330, size 250) the second word disappeared behind the body; the upper band (y about 150, size about 205) keeps both words readable.
+
+### Freeze with colour pop (approved December 2026)
+What the viewer sees: right after a key sentence the picture freezes for 0.8 s. A short white flash, the room turns grey, the presenter stays in full colour with a soft accent-coloured edge, and the picture punches in slightly. The sentence's caption stays in colour on top, then the next graphic starts.
+
+Steps:
+1. Find a silent gap right after the key sentence at the end of a walking clip (ffmpeg silencedetect on the master voice). The freeze starts there. Voice continuing over the frozen picture reads as a voiceover and is fine.
+2. Take the clean frame (no caption) from the walking take at that moment, make its person mask with rembg, and run scripts/freeze_pop.py (commands at the top of the script).
+3. Draw the caption on top again and overlay the brand wave. If the gap is shorter than the freeze, start the next graphic later and drop the same number of its last hold frames, so the total length and the voice stay unchanged. Overlay the block on the finished Reel at the exact frames, audio copied, and check the frames around both cuts.
+
+Cost: 0 credits. Pitfall: a freeze frame taken from the finished video greys out the caption box too; use the clean walking take.
