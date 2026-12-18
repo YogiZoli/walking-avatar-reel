@@ -67,3 +67,21 @@ HappyWan Prime walking take 5 s about 17, 8 s about 27 credits. Precision lip sy
 - Studio-looking backgrounds get criticised: use looks made from the real location.
 - Dates in the video expire: prefer "for a short time only" wording.
 - The sandbox expires after 10 minutes idle (1 hour max): save important files to the project and reload after expiry. Fonts must be downloaded again in each new sandbox.
+- Never paste a new graphic over an already rendered video to replace an old one: an old frame can flash through at the cut. Rebuild with the build script, and always look at the very last frame.
+- An English CTA keyword in a non-English voice can sound English: fix it with inline IPA, e.g. <pron ipa="/ˈʃtɔrt/">START</pron> for a Hungarian "start". Not every IPA phone is accepted (ɒ was refused); use the nearest accepted one.
+- To change one sentence in an approved video: splice the new sentence into the old master voice in a silent gap, rebuild only the walk WAV of the clip that shows it, and lip sync that walk again (about 1-2 credits).
+
+## 5. Approved formats (add-ons)
+
+### Instagram comment CTA (approved December 2026)
+What the viewer sees: during the presenter's CTA clip an Instagram-style comment sheet slides up over the presenter's chest (the face stays free). The viewer's comment box types the CTA keyword, it is posted, and the brand's account replies. The end card then shows the same keyword big.
+
+Steps:
+1. Build the Reel without the caption under the CTA clip (the card replaces it). Build the keyword end card as a normal segment of the build, never pasted over an old render.
+2. In the sandbox, download Inter to fonts/Inter.ttf (https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf) and run:
+   python3 scripts/cta_comment.py IN.mp4 OUT.mp4 --start <CTA clip start s> --dur 2.2 --keyword <KEYWORD> --brand <handle> --brand_initial <letter> --reply "<reply text>" --brand_bg <hex> --brand_fg <hex>
+   Localise the interface words with --title, --placeholder, --post, --author_tag, --you, --now (for Hungarian: Hozzászólások, Hozzászólás írása..., Közzététel, Szerző, te, most).
+3. Timing defaults: typing starts 0.32 s after the card appears, posted at 1.05 s (while the voice says the keyword), reply at 1.35 s.
+4. The keyword must be identical in the voice line, the lip sync, the comment card, the end card, the post caption and the comment-to-DM automation.
+
+Cost: 0 credits. Pitfall: a narrower card let the caption below peek out at the side; the full-width, fully opaque card (x=40, width 1000, y=1060) fixed it.
