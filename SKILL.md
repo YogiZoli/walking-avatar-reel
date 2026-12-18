@@ -98,3 +98,14 @@ Steps:
 4. Check the first, the dissolve and the last frame.
 
 Cost: 0 credits. Pitfalls: a very tight final zoom loses the country's shape (end at about 6 degrees of longitude); write the brand name exactly as the client writes it (or show their logo instead of typed text).
+
+### Big title behind the walking presenter (approved December 2026)
+What the viewer sees: during one walking clip, two big words of the spoken sentence rise and fade in behind the presenter, as if painted on the wall of the room. The presenter walks in front of them, so the head and shoulders cover part of the letters, which gives depth.
+
+Steps:
+1. Pick the walking clip whose sentence holds the key words (for example "you get a clear plan" becomes CLEAR / PLAN). Leave out the normal caption under that clip.
+2. Export that clip's frames with exactly the scale and crop of your build, and make person masks for free with rembg u2net_human_seg (commands at the top of scripts/title_behind.py).
+3. python3 scripts/title_behind.py fr mask walk_title.mp4 --lines "WORD1" "WORD2" --size 205 --y 150 --colors <dark hex> <accent hex>. The title starts 0.32 s into the clip and rises in over 0.4 s. The mask is smoothed over neighbouring frames and slightly blurred so the edge does not flicker.
+4. Put walk_title.mp4 into the finished Reel at the exact frame range of that clip (ffmpeg overlay with enable='between(n,first,last)', brand wave on top) and copy the Reel's audio unchanged. Check the frame before, the first, the last and the frame after the range.
+
+Cost: 0 credits. Pitfall: with the words in the middle of the frame (y about 330, size 250) the second word disappeared behind the body; the upper band (y about 150, size about 205) keeps both words readable.
