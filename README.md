@@ -21,7 +21,7 @@ Add the folder as a skill in Claude (SKILL.md at the top level). Then ask Claude
 ## Files
 - `SKILL.md`: the recipe Claude follows.
 - `scripts/build_reel.py`: assembles the finished parts in the HeyGen sandbox (frame exact cuts, captions, brand overlay, master voice, loudness). Edit its CONFIG block.
-- `scripts/cta_comment.py`, `scripts/map_zoom.py`, `scripts/title_behind.py`, `scripts/freeze_pop.py`, `scripts/infoloop.py`, `scripts/point_caption.py`: the approved extra formats (comment CTA, map zoom opener, big title behind the presenter, freeze with colour pop, infographic loop, pointing caption). Usage is at the top of each script and in SKILL.md.
+- `scripts/cta_comment.py`, `scripts/map_zoom.py`, `scripts/title_behind.py`, `scripts/freeze_pop.py`, `scripts/infoloop.py`, `scripts/point_caption.py`, `scripts/hook_above.py`: the approved extra formats (comment CTA, map zoom opener, big title behind the presenter, freeze with colour pop, infographic loop, pointing caption, text hook above the head). Usage is at the top of each script and in SKILL.md.
 
 ## Use responsibly
 Only use avatars and voices of people who agreed to it. Keep content honest: no invented results or testimonials, and use only real, consented material for health or before/after content.

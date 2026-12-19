@@ -141,3 +141,18 @@ Steps:
 5. Overlay segment (lip-synced take, build filter, caption frames, brand wave) on the finished Reel at the slot's frame range, audio copied unchanged; check the frames around the slot and scan the caption area frame by frame.
 
 Cost: walk 8 s about 27 credits once, lip sync about 1, caption 0. Pitfalls: a small caption was too small and a thin accent bar at the box's side looked like a stray stripe: no side bar, big bold letters, at most about half the frame width beside the head; never take frames from an already captioned segment.
+
+### Text hook above the head (approved December 2026)
+What the viewer sees: in the first seconds a big two-line hook sits in the empty space above the presenter's head and says what the video is about; the presenter walks and points up at it. The box pops in and gently pulses, in the client's brand colours and brand font.
+
+Steps:
+1. One new look in the opening location with headroom (create_prompt_avatar): ask for the person a little smaller in frame so the top quarter of the picture above the head is empty. Check that the head top sits at about 20-25% of the frame height.
+2. One walking take from it (happywan-prime, 8 s, 720p): the person points upward with the index finger to the empty space above the head, glances at it, holds the pose until about 4 s, then lowers the hand; the hand stays beside the head. Make a contact sheet: the model may start the gesture later than asked.
+3. Pick the opening window so the pointing covers what is on screen. Walk WAV: silence, the opening master voice at the window start, silence. Precision lip sync; confirm the area that changed most is the mouth.
+4. Run scripts/hook_above.py: python3 hook_above.py hk --lines "<line 1>" "<line 2>" --cx 540 --cy <above the head> --n <frames> --start <first frame> --font <brand font> --size <about 120> --gap 0 --bg <brand box hex> --fg <brand text hex> --pulse 0.06 --period 15. Short text on two lines allows about twice the letter size of a one-line sentence.
+5. Overlay the opening (take, brand wave, hook) on the finished Reel, audio copied unchanged. With a map opener, dissolve the map into the take and start the hook at the end of the map.
+
+Cost: look about 1, walk 8 s about 27, lip sync about 1, text 0.
+
+### CTA keyword
+Always take the keyword from the client's setup card; the default is START. It must match the live comment-to-DM automation. When a new CTA sentence is spliced into an existing voice track, keep a natural pause of about 0.4-0.5 s before it, and move the lip-synced CTA clip's start by the same amount.
