@@ -154,5 +154,19 @@ Steps:
 
 Cost: look about 1, walk 8 s about 27, lip sync about 1, text 0.
 
+### Myth or fact (approved December 2026)
+What the viewer sees: a full screen in the brand background. Top half: a big red X icon on its own row, the myth label below it, then the myth. Bottom half: a big green check icon, the fact label, then the fact. The X pops in, the myth slides in and a thick line strikes through each line in turn; when the voice starts the fact, the check pops in, then the fact pops in and gently pulses.
+
+Steps:
+1. Use a non-presenter slot where the voice says the fact, widened into the silent edges of the clips before and after it. Do not insert a pause into the voice to win reading time.
+2. Keep both texts short, one word or short phrase per line, no hyphenation. Health or legal claims need the client's approval.
+3. Run scripts/myth_fact.py: python3 myth_fact.py mg.mp4 --myth "<line>|<line>" --fact "<line>|<line>" --myth_label "<word>" --fact_label "<word>" --fact_at <frame> --n <slot frames> --speed 1.2 --font <brand font> --bg/--dark/--accent <brand colours> --safe_bottom <top of the brand wave>. It fits the text size and centres the layout with equal space above and below.
+4. Overlay it with the brand wave on the finished Reel at the slot's frames, audio copied unchanged.
+
+Cost: 0 credits. Pitfalls: left/right halves forced hyphenation; a thin strike placed by font size missed the letters; icons beside the labels looked uneven.
+
+### Default Reel order
+Open on the presenter with the text hook from the first frame. A map opener only for travel offers; otherwise the map can sit mid-video without a title (map_zoom.py --title "").
+
 ### CTA keyword
 Always take the keyword from the client's setup card; the default is START. It must match the live comment-to-DM automation. When a new CTA sentence is spliced into an existing voice track, keep a natural pause of about 0.4-0.5 s before it, and move the lip-synced CTA clip's start by the same amount.

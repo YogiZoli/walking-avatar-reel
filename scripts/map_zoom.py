@@ -93,7 +93,7 @@ def frame(t):
         else: pill(d,x,y-2.6*r-150*S,a.label,fL,eout((t-t_pin-0.15)/0.3))
     # hook title (same look as v13, y=1300), 0.15 s on
     ta=eout((t-0.15)/0.25)
-    if ta>0:
+    if ta>0 and a.title:  # --title "" draws no title (map used mid-video)
         w=d.textlength(a.title,font=fT); y=1300*S
         ov=Image.new("RGBA",im.size,(0,0,0,0)); od=ImageDraw.Draw(ov)
         od.rounded_rectangle([(W*S-w)/2-45*S,y,(W*S+w)/2+45*S,y+170*S],radius=40*S,fill=CREAM+(int(240*ta),))
