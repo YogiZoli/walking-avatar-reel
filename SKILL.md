@@ -165,8 +165,48 @@ Steps:
 
 Cost: 0 credits. Pitfalls: left/right halves forced hyphenation; a thin strike placed by font size missed the letters; icons beside the labels looked uneven.
 
+### Word-by-word captions (approved December 2026)
+What the viewer sees: one to three words low on the chest; the spoken word jumps into an accent-coloured box and pops slightly, the others are white with a dark outline.
+
+Steps:
+1. Word times of the master voice: the voice tool's word timestamps, or a speech-to-text with word times (faster-whisper medium worked). Fix misheard words from the script, merge spoken numbers ("80 000"). Save [[start, end, "text"], ...].
+2. Run scripts/word_caption.py: python3 word_caption.py words.json capW --first <frame> --last <frame> --font <brand font> --size 92 --cy 1460 --stroke <dark> --hl_bg <accent> --hl_fg <dark> --hide <frame ranges with other text>. It writes one transparent PNG per frame.
+3. Overlay the PNG sequence only where no other text is on screen, audio copied unchanged.
+
+Cost: 0 credits.
+
+### Phone with the client's real website (approved December 2026)
+What the viewer sees: a drawn phone (no brand marks) slides up; the client's own mobile website scrolls inside it; the address shows in a browser bar under the notch and in an accent label under the phone.
+
+Steps:
+1. Full-page mobile screenshot of the client's own site (Edge or Chrome headless: --window-size=430,5200 --force-device-scale-factor=2.5 --screenshot).
+2. Run scripts/phone_scroll.py: python3 phone_scroll.py site.png mg_phone.mp4 --n <slot frames> --url <domain> --font <brand font> --bg/--dark/--accent <brand colours> --scroll_from 0 --scroll_to 2000 --wave wave.png.
+3. Best just before the comment CTA. Overlay on the finished Reel, audio copied.
+
+Cost: 0 credits. Pitfall: a short browser bar let the notch hide the address (use 104 px).
+
+### Number counter (approved December 2026)
+What the viewer sees: up to four real numbers count up one after another in one column, accent-coloured numbers, dark labels, a short accent line under each.
+
+Steps:
+1. Only numbers the client states and confirms.
+2. Run scripts/number_counter.py: python3 number_counter.py mg_counter.mp4 --n <slot frames> --item "<value>|<LABEL>" --prefix "<'more than' in the client's language>" --num_font <title font> --lab_font <caption font> --max_size 180 --stagger 10 --count 22.
+3. Leave about 1 s with all final numbers on screen. Overlay, audio copied.
+
+Cost: 0 credits. Pitfall: a 2x2 grid made the numbers too small.
+
+### Break out of a phone screen (approved December 2026)
+What the viewer sees: a phone stands in the real room with the presenter on its screen; the glass shatters, the presenter steps through into the room, the frame falls away; then a short dissolve into a calm walking clip with the hook.
+
+Steps:
+1. Start frame: scripts/phone_start.py <real room photo with the presenter> start.jpg --screen_w 700 --ratio 2.3 --top 250 --crop "0.10,0.12,0.90,0.88". The phone must cover the presenter's figure in the blurred background.
+2. image_to_video, HappyWan Prime, 5 s, 720p, first frame start.jpg, prompt: the glass screen cracks and shatters into shards toward the camera, the person steps through the broken screen into the real room as a full-size person, the empty frame falls away, mouth closed while the glass breaks, room rigid, calm face, no text, no other people. About 17 credits.
+3. Use only the effect part (about 0-1.3 s), dissolve 0.12 s into an approved calm lip-synced walk that says the hook. Shift the rest of the Reel and the voice by the intro length.
+
+Pitfalls: without the word "shatter" the phone only slid away. The talking part of the generated take had too much facial mimicry and a short silent tail showed silent mouthing: never use it for speech, and end every presenter clip within 0.05 s of the last word. A silent intro plus a room change can feel like two scenes: show the hook text during the shatter or start the sentence there if needed.
+
 ### Default Reel order
-Open on the presenter with the text hook from the first frame. A map opener only for travel offers; otherwise the map can sit mid-video without a title (map_zoom.py --title "").
+Open with the phone break-out dissolving into the presenter with the text hook (or straight on the text hook without it). Then pointing caption, myth or fact, title behind with word-by-word captions, number counter, offer graphic, infographic, phone with the website, comment CTA, end card. A map opener only for travel offers; otherwise the map can sit mid-video without a title (map_zoom.py --title "").
 
 ### CTA keyword
 Always take the keyword from the client's setup card; the default is START. It must match the live comment-to-DM automation. When a new CTA sentence is spliced into an existing voice track, keep a natural pause of about 0.4-0.5 s before it, and move the lip-synced CTA clip's start by the same amount.

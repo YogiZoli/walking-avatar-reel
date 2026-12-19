@@ -21,7 +21,7 @@ Add the folder as a skill in Claude (SKILL.md at the top level). Then ask Claude
 ## Files
 - `SKILL.md`: the recipe Claude follows.
 - `scripts/build_reel.py`: assembles the finished parts in the HeyGen sandbox (frame exact cuts, captions, brand overlay, master voice, loudness). Edit its CONFIG block.
-- `scripts/cta_comment.py`, `scripts/map_zoom.py`, `scripts/title_behind.py`, `scripts/freeze_pop.py`, `scripts/infoloop.py`, `scripts/point_caption.py`, `scripts/hook_above.py`, `scripts/myth_fact.py`: the approved extra formats (comment CTA, map zoom, big title behind the presenter, freeze with colour pop, infographic loop, pointing caption, text hook above the head, myth or fact). Usage is at the top of each script and in SKILL.md.
+- `scripts/cta_comment.py`, `scripts/map_zoom.py`, `scripts/title_behind.py`, `scripts/freeze_pop.py`, `scripts/infoloop.py`, `scripts/point_caption.py`, `scripts/hook_above.py`, `scripts/myth_fact.py`, `scripts/word_caption.py`, `scripts/phone_scroll.py`, `scripts/number_counter.py`, `scripts/phone_start.py`: the approved extra formats (comment CTA, map zoom, big title behind the presenter, freeze with colour pop, infographic loop, pointing caption, text hook above the head, myth or fact, word-by-word captions, phone with the client's website, number counter, break out of a phone screen). Usage is at the top of each script and in SKILL.md.
 
 ## Use responsibly
 Only use avatars and voices of people who agreed to it. Keep content honest: no invented results or testimonials, and use only real, consented material for health or before/after content.
