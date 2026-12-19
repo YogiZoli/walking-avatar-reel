@@ -129,3 +129,15 @@ Steps:
 3. Overlay the result with the brand wave on the finished Reel at the exact frame range, audio copied unchanged, and check the frames before, at each step and after.
 
 Cost: 0 credits. Pitfalls: ending the slot at the old cut showed the last step for half a second and cut the presenter in mid phrase; a grey line that appeared before the fill looked static; test clips should start and end in a silent gap, 1-2 s wider than the slot.
+
+### Pointing caption (approved December 2026)
+What the viewer sees: the presenter walks, raises a hand and points to the empty space beside the shoulder. Just as the finger arrives, one big key word pops out there in a box in the client's brand colours and brand font, then gently pulses. The box never covers the face.
+
+Steps:
+1. One new walking take with a pointing gesture (reusable): image_to_video, happywan-prime, 8 s, 720p. Add to the walking prompt: the arms swing for the first 2 seconds, then the person calmly raises the right hand to shoulder height and points with the index finger to the empty space beside the shoulder toward the right side of the frame, glances at it, holds the pose about 3 seconds and lowers the hand for the last second; the hand stays away from the face.
+2. Find where the finger arrives (contact sheet, 2 frames per second) and pick a window of the slot's length that starts just before the hand rises.
+3. Walk WAV: silence, the slot's master voice at the window start, silence, total = the take's length. Precision lip sync with the take's own audio as the video input.
+4. Run scripts/point_caption.py: python3 point_caption.py cap --text "<word>" --font <brand font .ttf> --size <about 100> --cx <x> --cy <y> --n <slot frames> --start <finger arrival frame> --bg <brand box hex> --fg <brand text hex> --pulse 0.06 --period 15. Colours and font always come from the client's brand; the defaults are neutral.
+5. Overlay segment (lip-synced take, build filter, caption frames, brand wave) on the finished Reel at the slot's frame range, audio copied unchanged; check the frames around the slot and scan the caption area frame by frame.
+
+Cost: walk 8 s about 27 credits once, lip sync about 1, caption 0. Pitfalls: a small caption was too small and a thin accent bar at the box's side looked like a stray stripe: no side bar, big bold letters, at most about half the frame width beside the head; never take frames from an already captioned segment.
